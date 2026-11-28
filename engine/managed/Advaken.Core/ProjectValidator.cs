@@ -18,6 +18,6 @@ public static class ProjectValidator {
   if(string.IsNullOrWhiteSpace(rel)||Path.IsPathRooted(rel)){issues.Add(new("path.invalid",field+" must be relative"));return;}
   var full=Path.GetFullPath(Path.Combine(root,rel)); var prefix=root.TrimEnd(Path.DirectorySeparatorChar)+Path.DirectorySeparatorChar;
   if(!full.StartsWith(prefix,StringComparison.Ordinal)){issues.Add(new("path.escape",field+" escapes project root"));return;}
-  if(!File.Exists(full))issues.Add(new("file.missing","Missing "+field+": "+rel);
+  if(!File.Exists(full))issues.Add(new("file.missing","Missing "+field+": "+rel));
  }
 }
