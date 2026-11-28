@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.22)
+project(advaken_native LANGUAGES C CXX)
+set(CMAKE_CXX_STANDARD 17)
+add_library(advaken SHARED src/native_bridge.cpp)
+find_library(log-lib log)
+find_library(android-lib android)
+find_library(gles-lib GLESv3)
+target_link_libraries(advaken ${log-lib} ${android-lib} ${gles-lib})
