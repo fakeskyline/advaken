@@ -1,0 +1,11 @@
+{
+  "name": "MyGame",
+  "version": "1.0.0",
+  "packageName": "app.mygame",
+  "entryScene": "scenes/main.scene",
+  "minSdk": 26,
+  "targetSdk": 34,
+  "orientation": "landscape",
+  "icon": "ui/icon.png",
+  "engineVersion": "0.1.0"
+}
