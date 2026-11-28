@@ -29,12 +29,13 @@ static void rect(float x,float y,float w,float h,float r,float g,float b,float a
 static void reset(){playerX=0;playerY=-0.72f;velY=0;}
 extern "C" JNIEXPORT void JNICALL Java_app_advaken_runtime_NativeEngine_nativeSurfaceCreated(JNIEnv*,jobject){init();glClearColor(0.055f,0.075f,0.12f,1.f);reset();}
 extern "C" JNIEXPORT void JNICALL Java_app_advaken_runtime_NativeEngine_nativeResize(JNIEnv*,jobject,jint w,jint h){width=w;height=h;glViewport(0,0,w,h);}
-extern "C" JNIEXPORT void JNICALL Java_app_advaken_runtime_NativeEngine_nativeTouch(JNIEnv*,jobject,jint zone,jint pressed){if(zone==0)left=pressed!=0;else if(zone==1)right=pressed!=0;else if(zone==2&&pressed){if(std::abs(playerY+0.72f)<0.03f||playerY< -0.72f)velY=1.45f;}else if(zone==3&&pressed)reset();}
+extern "C" JNIEXPORT void JNICALL Java_app_advaken_runtime_NativeEngine_nativeTouch(JNIEnv*,jobject,jint zone,jint pressed){if(zone==0)left=pressed!=0;else if(zone==1)right=pressed!=0;else if(zone==2&&pressed){if(std::abs(playerY+0.72f)<0.03f||playerY< -0.72f)velY=2.15f;}else if(zone==3&&pressed)reset();}
 extern "C" JNIEXPORT void JNICALL Java_app_advaken_runtime_NativeEngine_nativeFrame(JNIEnv*,jobject){
  glClear(GL_COLOR_BUFFER_BIT);if(!program)return;
  float dt=1.0f/60.0f;
  if(left)playerX-=1.45f*dt;if(right)playerX+=1.45f*dt;playerX=std::max(-0.92f,std::min(0.92f,playerX));
- velY-=3.4f*dt;playerY+=velY*dt;
+ float previousY=playerY;velY-=3.4f*dt;playerY+=velY*dt;
+ if(velY<=0.0f){const float platforms[][3]={{-0.55f,-0.28f,0.22f},{0.38f,0.05f,0.25f},{-0.10f,0.35f,0.32f}};for(const auto&p:platforms){float top=p[1]+0.035f+0.10f;if(previousY>=top&&playerY<=top&&std::abs(playerX-p[0])<p[2]+0.07f){playerY=top;velY=0;}}}
  if(playerY< -0.72f){playerY=-0.72f;velY=0;}
  // Background grid
  for(int i=0;i<11;i++){float x=-1.0f+i*0.2f;rect(x,-0.02f,0.002f,0.98f,0.12f,0.17f,0.24f);}
