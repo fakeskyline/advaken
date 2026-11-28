@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "name": "Main",
+  "nodes": [
+    {
+      "type": "Sprite",
+      "name": "Player",
+      "texture": "textures/player.png",
+      "position": [
+        0,
+        0
+      ],
+      "script": "scripts/player.luau"
+    }
+  ]
+}
