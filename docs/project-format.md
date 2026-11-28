@@ -1,0 +1,2 @@
+# Project format
+`project.advaken` is JSON. Required directories are `scenes/` and `scripts/`. `entryScene` and optional icon are relative paths inside project root. Example manifest is in templates/default-project.
