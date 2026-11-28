@@ -1,0 +1,2 @@
+# Architecture
+Kotlin handles Android lifecycle/UI/SAF/build orchestration. C++ handles rendering, physics, resource decoding and scripting runtime. JNI bridges Kotlin and native core. .NET 8 tooling handles portable project parsing and validation, not game runtime. Preview must run in-process and never invoke packaging. Min API 26; arm64-v8a first. On-device APK tooling requires ABI-compatible redistributable SDK tools and is not implemented.
